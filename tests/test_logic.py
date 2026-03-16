@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from logic import add_task, complete_task, list_tasks
+from logic import add_task, complete_task, delete_task, list_tasks
 
 
 def test_add_task_creates_file_and_adds_task(tmp_path: Path) -> None:
@@ -49,3 +49,22 @@ def test_add_task_rejects_empty_description(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError):
         add_task(str(file_path), "   ")
+
+
+def test_delete_task_removes_task(tmp_path: Path) -> None:
+    file_path = tmp_path / "tasks.json"
+    add_task(str(file_path), "First")
+    add_task(str(file_path), "Second")
+
+    tasks_after_delete = delete_task(str(file_path), 0)
+
+    assert len(tasks_after_delete) == 1
+    assert tasks_after_delete[0]["description"] == "Second"
+
+
+def test_delete_task_invalid_index_raises(tmp_path: Path) -> None:
+    file_path = tmp_path / "tasks.json"
+    add_task(str(file_path), "Only")
+
+    with pytest.raises(IndexError):
+        delete_task(str(file_path), 1)

@@ -57,6 +57,17 @@ def complete_task(file_path: str, index: int) -> List[Task]:
     return tasks
 
 
+def delete_task(file_path: str, index: int) -> List[Task]:
+    """Remove task with given index from the list."""
+    tasks = load_tasks(file_path)
+    if index < 0 or index >= len(tasks):
+        raise IndexError("Task index is out of range")
+
+    del tasks[index]
+    save_tasks(file_path, tasks)
+    return tasks
+
+
 def list_tasks(file_path: str) -> List[Task]:
     """Return current list of tasks."""
     return load_tasks(file_path)
